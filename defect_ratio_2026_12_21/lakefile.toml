@@ -1,0 +1,24 @@
+name = "defect_ratio_supplement"
+version = "0.1.0"
+defaultTargets = ["SnarkBounds"]
+weakLeanArgs = ["-j1"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Cubic"
+globs = ["Cubic.+"]
+
+[[lean_lib]]
+name = "SnarkBounds"
+roots = ["SnarkBounds"]
+globs = ["SnarkBounds.+"]
+needs = ["cutCertificates"]
+
+[[input_dir]]
+name = "cutCertificates"
+path = "certificates/cc6-cuts"
+text = false
